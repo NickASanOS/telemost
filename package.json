@@ -1,6 +1,6 @@
 {
   "name": "yandex-telemost",
-  "version": "1.3.7",
+  "version": "1.3.8",
   "description": "Яндекс Телемост для Linux с нормальными уведомлениями в KDE",
   "main": "main.js",
   "author": "Telemost Desktop <telemost@example.com>",
