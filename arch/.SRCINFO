@@ -1,0 +1,21 @@
+pkgbase = yandex-telemost
+	pkgdesc = Яндекс Телемост: нативный клиент на Electron (уведомления, трей, аватарки)
+	pkgver = 1.3.8
+	pkgrel = 1
+	url = https://github.com/NickASanOS/telemost
+	arch = any
+	license = MIT
+	makedepends = npm
+	depends = electron
+	depends = libnotify
+	optdepends = pipewire: демонстрация экрана на Wayland
+	optdepends = xdg-desktop-portal: выбор окна/экрана при демонстрации на Wayland
+	optdepends = xdg-desktop-portal-kde: портал для KDE Plasma
+	source = yandex-telemost-1.3.8.tar.gz::https://github.com/NickASanOS/telemost/archive/refs/tags/v1.3.8.tar.gz
+	source = yandex-telemost.sh
+	source = yandex-telemost.desktop
+	sha256sums = 37b8799587bd500c1b6ac68b5eddd4706fc755ef7cc010e233ec2921991fa287
+	sha256sums = a4dc1201d3a66d209abfc26392cfa1e59a1b10f70b4ae3bbf80f9315f223e90e
+	sha256sums = b732cc6c3b9788b13216f9279d0317a2565a73e787f64e03751d0ea42b456e45
+
+pkgname = yandex-telemost
