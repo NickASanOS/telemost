@@ -1,27 +1,40 @@
-# Maintainer: Roman <roman@localhost>
+# Maintainer: NickASanOS <nastashov@gmail.com>
+# Источник: форк с фиксами стабильности. После принятия PR в апстрим (Miron200683/telemost)
+# и выхода там тега с фиксами — поменять url и sha256sums на апстрим.
 pkgname=yandex-telemost
-pkgver=1.3.7
+pkgver=1.3.8
 pkgrel=1
-pkgdesc='Яндекс Телемост: клиент на Electron с нативными уведомлениями KDE, треем и аватарками'
+pkgdesc='Яндекс Телемост: нативный клиент на Electron (уведомления, трей, аватарки)'
 arch=('any')
-url='https://telemost.yandex.ru'
+url='https://github.com/NickASanOS/telemost'
 license=('MIT')
 depends=('electron' 'libnotify')
+makedepends=('npm')
 optdepends=('pipewire: демонстрация экрана на Wayland'
             'xdg-desktop-portal: выбор окна/экрана при демонстрации на Wayland'
             'xdg-desktop-portal-kde: портал для KDE Plasma')
-source=("$pkgname-$pkgver.tar.gz"
+source=("$pkgname-$pkgver.tar.gz::https://github.com/NickASanOS/telemost/archive/refs/tags/v$pkgver.tar.gz"
         'yandex-telemost.sh'
         'yandex-telemost.desktop')
-sha256sums=('95bc95e2e8264e5249a89e370a2ef99c741fe74d60812d10cff986901ac53296'
+sha256sums=('37b8799587bd500c1b6ac68b5eddd4706fc755ef7cc010e233ec2921991fa287'
             'a4dc1201d3a66d209abfc26392cfa1e59a1b10f70b4ae3bbf80f9315f223e90e'
             'b732cc6c3b9788b13216f9279d0317a2565a73e787f64e03751d0ea42b456e45')
 
+build() {
+  cd "telemost-$pkgver"
+  # Только продакшен-зависимость dbus-next; electron и electron-builder не нужны
+  # (используется системный electron).
+  # Заметка: dbus-next'овый usocket (нативный аддон) не соберётся — npm блокирует
+  # install-скрипты. Не критично: бейдж в панели ходит через net.Socket-фолбэк
+  # (systemd, unix:path) — проверено.
+  npm install --omit=dev --no-audit --no-fund
+}
+
 package() {
-  cd "$srcdir/$pkgname-$pkgver"
+  cd "telemost-$pkgver"
 
   install -dm755 "$pkgdir/usr/lib/$pkgname"
-  cp -r main.js preload.js restart.js package.json build node_modules "$pkgdir/usr/lib/$pkgname/"
+  cp -r main.js preload.js restart.js package.json package-lock.json build node_modules "$pkgdir/usr/lib/$pkgname/"
   find "$pkgdir/usr/lib/$pkgname" -type d -exec chmod 755 {} +
   find "$pkgdir/usr/lib/$pkgname" -type f -exec chmod 644 {} +
 
